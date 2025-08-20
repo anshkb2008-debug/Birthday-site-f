@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Vaishnavi Di 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #333;
+      text-align: center;
+    }
+    header {
+      padding: 30px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(5px);
+      border-bottom: 3px solid #fff;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #d6336c;
+    }
+
+    /* 🎂 Cake Styling */
+    .cake-container {
+      margin: 30px auto;
+      width: 250px;
+      height: 200px;
+      position: relative;
+    }
+    .cake-base {
+      width: 250px;
+      height: 100px;
+      background: #ff8fab;
+      border-radius: 15px;
+      position: absolute;
+      bottom: 0;
+      box-shadow: inset 0 -15px #ff5d8f;
+    }
+    .candle {
+      width: 15px;
+      height: 50px;
+      background: #fff;
+      border-radius: 3px;
+      position: absolute;
+      top: 40px;
+      cursor: pointer;
+    }
+    .candle:nth-child(2) { left: 50px; }
+    .candle:nth-child(3) { left: 110px; }
+    .candle:nth-child(4) { left: 170px; }
+
+    .flame {
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle at 30% 30%, #ff0, #ff8000, transparent);
+      border-radius: 50%;
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: flicker 0.3s infinite;
+    }
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1); opacity: 1; }
+      50% { transform: translateX(-52%) scale(1.1); opacity: 0.8; }
+      100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    }
+    .flame.hide {
+      display: none;
+    }
+
+    /* Gallery + Wishes */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    .wish-box {
+      margin: 30px auto;
+      max-width: 700px;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.85);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    .wish-box h2 {
+      color: #ff477e;
+    }
+    footer {
+      margin-top: 40px;
+      padding: 15px;
+      background: rgba(255,255,255,0.6);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎂 Happy Birthday Vaishnavi Di 🎂</h1>
+    <p>Wishing you a day filled with love, laughter, and happiness 💖</p>
+  </header>
+
+  <!-- 🎂 Cake with Candles -->
+  <div class="cake-container">
+    <div class="cake-base"></div>
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bg-music" loop>
+    <source src="birthday_song.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <section class="gallery">
+    <img src="vaishnavi1.jpg" alt="Vaishnavi Di Pic 1">
+    <img src="vaishnavi2.jpg" alt="Vaishnavi Di Pic 2">
+    <img src="vaishnavi3.jpg" alt="Vaishnavi Di Pic 3">
+    <img src="vaishnavi4.jpg" alt="Vaishnavi Di Pic 4">
+    <img src="vaishnavi5.jpg" alt="Vaishnavi Di Pic 5">
+  </section>
+
+  <div class="wish-box">
+    <h2>💌 Special Wishes 💌</h2>
+    <p>Dear Vaishnavi Di,</p>
+    <p>On your special day, may your smile be brighter than ever, your heart be lighter than ever, and your dreams come true. You are truly a blessing in our lives and we are so lucky to have you. 💕✨</p>
+    <p>Keep shining, keep smiling, and may all your wishes come true this year. 🎁🎉</p>
+  </div>
+
+  <footer>
+    <p>Made with ❤️ for Vaishnavi Di</p>
+  </footer>
+
+  <script>
+    const candles = document.querySelectorAll('.candle');
+    const audio = document.getElementById('bg-music');
+    let musicStarted = false;
+
+    candles.forEach(candle => {
+      candle.addEventListener('click', () => {
+        const flame = candle.querySelector('.flame');
+        flame.classList.add('hide');  // candle off
+        if (!musicStarted) {
+          audio.play();
+          musicStarted = true;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
